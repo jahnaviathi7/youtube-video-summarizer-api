@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TubeScribe - AI YouTube Summarizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">▶ TubeScribe</div>
+        <span class="tagline">AI-Powered Video Summarizer</span>
+    </header>
+
+    <main class="container">
+
+        <section class="hero">
+
+            <h1>Summarize Any YouTube Video</h1>
+            <p>Turn long videos into meaningful summaries using Artificial Intelligence.</p>
+
+            <div class="input-box">
+                <input
+                    type="url"
+                    id="videoUrl"
+                    placeholder="Paste your YouTube video URL here..."
+                >
+            </div>
+
+            <!-- Transcript Method -->
+            <div class="transcript-options">
+                <label for="transcriptMode">Select Transcript Method</label>
+                <select id="transcriptMode" onchange="toggleTranscriptMode()">
+                    <option value="automatic">Automatic - Extract from YouTube</option>
+                    <option value="manual">Manual - Paste Transcript</option>
+                </select>
+            </div>
+
+            <!-- LANGUAGE DROPDOWN: ALWAYS VISIBLE -->
+            <div class="language-section">
+                <label for="languageCode">Select Transcript Language</label>
+                <select id="languageCode">
+                    <option value="en">English</option>
+                    <option value="te">Telugu</option>
+                    <option value="hi">Hindi</option>
+                    <option value="kn">Kannada</option>
+                </select>
+            </div>
+
+            <!-- MANUAL TRANSCRIPT INPUT -->
+            <div id="manualTranscriptBox" class="manual-transcript hidden">
+
+                <label for="manualTranscript">Paste YouTube Transcript</label>
+
+                <textarea
+                    id="manualTranscript"
+                    rows="8"
+                    placeholder="Paste your YouTube transcript here..."
+                ></textarea>
+
+                <p class="help-text">
+                    Open YouTube → Show transcript → Copy and paste it here.
+                </p>
+
+            </div>
+
+            <button id="summarizeBtn" onclick="summarizeVideo()">
+                Summarize
+            </button>
+
+            <p id="statusMessage" role="status" aria-live="polite"></p>
+
+            <div id="loader" class="loader-container hidden">
+                <div class="spinner"></div>
+                <p>AI is analyzing your video. Please wait...</p>
+            </div>
+
+            <button id="clearBtn" class="clear-btn" onclick="clearResults()">
+                Clear
+            </button>
+
+        </section>
+
+        <!-- RESULTS -->
+        <section id="resultSection" class="results hidden">
+
+            <div class="video-card">
+                <img id="thumbnail" src="" alt="Video thumbnail">
+
+                <div class="video-info">
+                    <h2 id="videoTitle"></h2>
+                    <p id="channelName"></p>
+                    <p id="videoLanguage"></p>
+                </div>
+            </div>
+
+            <!-- SHORT SUMMARY -->
+            <div class="summary-card">
+                <div class="card-heading">
+                    <h2>⚡ Short Summary</h2>
+                    <button onclick="copyText('shortSummary')">Copy</button>
+                </div>
+                <p id="shortSummary"></p>
+            </div>
+
+            <!-- DETAILED SUMMARY -->
+            <div class="summary-card">
+                <div class="card-heading">
+                    <h2>📖 Detailed Summary</h2>
+                    <button onclick="copyText('detailedSummary')">Copy</button>
+                </div>
+                <p id="detailedSummary"></p>
+            </div>
+
+            <!-- KEY POINTS -->
+            <div class="summary-card">
+                <div class="card-heading">
+                    <h2>🎯 Key Points</h2>
+                    <button onclick="copyKeyPoints()">Copy</button>
+                </div>
+                <ul id="keyPoints"></ul>
+            </div>
+
+            <!-- DOWNLOADS -->
+            <div class="actions">
+                <button id="downloadBtn" onclick="downloadTranscript()">
+                    Download Transcript
+                </button>
+
+                <button id="downloadSummaryBtn" onclick="downloadSummary()">
+                    Download Summary
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 TubeScribe | Built with FastAPI and AI</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
